@@ -45,7 +45,7 @@ def scrape(level, path):
 
     data = LEVELS.get(level)
     if not data:
-        return {"message": "Invalid level"}
+        return {"msg": "Invalid level", "status": 400}
 
     headers = {
         "User-Agent": "Mozilla/5.0"
@@ -64,7 +64,7 @@ def scrape(level, path):
                 print("No questions found in part: ", part)
                 errCount += 1
                 if errCount > 2:
-                    return {'message': f"Invalid Path. URL: {url}"}
+                    return {'msg': f"Invalid Path. URL: {url}", 'status': 400}
                 continue
 
             problems = []
@@ -100,7 +100,7 @@ def scrape(level, path):
             print(f"{data[index]['id']} done")
         else:
             if index == 0:
-                return {'message': 'Invalid Path. URL: {url}'}
+                return {'msg': 'Invalid Path. URL: {url}', 'status': 400}
             print("Something Went Wrong in Part: ", part)
 
     # # Define the file name
